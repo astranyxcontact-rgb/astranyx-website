@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Astranyx - Student space research project by MC.D, exploring advanced space transportation technologies, orbital mechanics, and the future of interplanetary travel. Learning Python, physics, and aerospace engineering.">
+    <meta name="keywords" content="space exploration, student project, Python programming, aerospace engineering, orbital mechanics, Mars mission, space technology, rocket science, STEM education">
+    <meta name="author" content="MC.D">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Astranyx | Student Space Research Project">
+    <meta property="og:description" content="A 15-year-old student's journey exploring space transportation technologies and learning aerospace engineering through Python programming and research.">
+    <meta property="og:url" content="https://yourusername.github.io/astranyx-website">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Astranyx | Student Space Research Project">
+    <meta name="twitter:description" content="Student research project exploring the future of space travel and interplanetary transportation systems.">
+    
+    <title>Astranyx | Student Space Research Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0B0F19;
+            --bg-secondary: #151923;
+            --bg-tertiary: #1F2937;
+            --accent-blue: #3B82F6;
+            --accent-cyan: #06B6D4;
+            --accent-purple: #8B5CF6;
+            --text-primary: #F9FAFB;
+            --text-secondary: #D1D5DB;
+            --text-muted: #9CA3AF;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(11, 15, 25, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-badge {
+            display: inline-block;
+            margin-left: 0.8rem;
+            padding: 0.25rem 0.6rem;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 4px;
+            font-size: 0.7rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 2rem 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse, rgba(59, 130, 246, 0.15), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent-purple);
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #2563EB;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 2rem;
+            background: var(--bg-secondary);
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .section-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-cyan);
+        }
+
+        .about-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-box {
+            background: var(--bg-tertiary);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .profile-card {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .profile-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-role {
+            color: var(--accent-blue);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .profile-age {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-skills {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            padding: 0.4rem 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--accent-blue);
+            font-weight: 500;
+        }
+
+        /* Vision Section */
+        .vision {
+            padding: 6rem 2rem;
+        }
+
+        .vision-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .vision-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-cyan);
+        }
+
+        .vision-content p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .vision-highlight {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 3px solid var(--accent-blue);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 5px;
+        }
+
+        .vision-highlight p {
+            margin: 0;
+            color: var(--text-primary);
+            font-style: italic;
+        }
+
+        /* Projects Section */
+        .projects {
+            padding: 6rem 2rem;
+            background: var(--bg-secondary);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .project-card {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        .project-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 15px;
+            font-size: 0.75rem;
+            color: #22C55E;
+            font-weight: 600;
+        }
+
+        .project-status.planning {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: rgba(245, 158, 11, 0.3);
+            color: #F59E0B;
+        }
+
+        /* Learning Section */
+        .learning {
+            padding: 6rem 2rem;
+        }
+
+        .learning-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .learning-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .learning-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+
+        .learning-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .learning-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 6rem 2rem;
+            background: var(--bg-secondary);
+        }
+
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 2rem 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-3px);
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-size: 0.9rem;
+            word-break: break-word;
+            display: inline-block;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 4rem;
+            }
+
+            .section-container {
+                padding: 0 1rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div>
+                <span class="logo">ASTRANYX</span>
+                <span class="nav-badge">Student Project</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#vision">Vision</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#learning">Learning</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container fade-in">
+            <div class="hero-tag">🚀 Student Space Research Initiative</div>
+            <h1>
+                Exploring the Future of<br>
+                <span class="gradient-text">Space Transportation</span>
+            </h1>
+            <p class="hero-description">
+                A student-led research project investigating advanced space travel technologies, propulsion systems, and the path toward making humanity an interplanetary species.
+            </p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-primary">View My Projects</a>
+                <a href="#vision" class="btn btn-secondary">Read My Vision</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-tag">About Me</div>
+                <h2 class="section-title">Young Innovator with Big Dreams</h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-content">
+                    <h3>Building Knowledge, One Step at a Time</h3>
+                    <p>
+                        I'm MC.D, a 15-year-old student passionate about space exploration and technology. While I may be young, my curiosity about the cosmos and determination to learn is boundless.
+                    </p>
+                    <p>
+                        Astranyx started as my personal research project to understand the challenges of space travel and explore how emerging technologies could transform our ability to explore beyond Earth. Through self-study, coding, and research, I'm building a foundation for a future career in aerospace.
+                    </p>
+                    <p>
+                        I'm teaching myself Python programming, studying physics and mathematics, and reading everything I can about rocket propulsion, orbital mechanics, and spacecraft design. This website documents my learning journey and the concepts I'm exploring.
+                    </p>
+
+                    <div class="about-stats">
+                        <div class="stat-box">
+                            <div class="stat-number">15</div>
+                            <div class="stat-label">Years Old</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">Python</div>
+                            <div class="stat-label">Primary Skill</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">2024</div>
+                            <div class="stat-label">Project Started</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">∞</div>
+                            <div class="stat-label">Curiosity Level</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-card">
+                    <div class="profile-avatar">MC.D</div>
+                    <h3>MC.D</h3>
+                    <div class="profile-role">Founder & Student Researcher</div>
+                    <div class="profile-age">Age 15 • Self-Taught Space Enthusiast</div>
+                    <div class="profile-skills">
+                        <span class="skill-tag">Python Programming</span>
+                        <span class="skill-tag">Space Research</span>
+                        <span class="skill-tag">Physics Student</span>
+                        <span class="skill-tag">Problem Solver</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section id="vision" class="vision">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-tag">My Vision</div>
+                <h2 class="section-title">Why Astranyx Matters</h2>
+            </div>
+
+            <div class="vision-content">
+                <h3>Saving Humanity Through Space Exploration</h3>
+                <p>
+                    I created Astranyx because I believe humanity's future depends on our ability to become a multiplanetary species. Our current technologies, while impressive, still limit us to our solar system's immediate neighborhood.
+                </p>
+                <p>
+                    The goal of Astranyx is to research and conceptualize next-generation space transportation systems that could enable faster, safer, and more efficient space travel. While I'm still learning the fundamentals, I'm committed to understanding the technological barriers we face and how emerging innovations might overcome them.
+                </p>
+
+                <div class="vision-highlight">
+                    <p>
+                        "Current space technologies have gotten us to the Moon and established a presence in low Earth orbit, but they fundamentally limit our exploration capabilities. I want to understand how we can transform these technologies to enable the next giant leap—whether that's Mars colonization, asteroid mining, or interstellar travel."
+                    </p>
+                </div>
+
+                <p>
+                    This is a long-term vision. I know I'm just beginning my education, but every expert was once a beginner. Through Astranyx, I'm documenting my learning journey, conducting thought experiments, and building the knowledge base I'll need to contribute meaningfully to aerospace engineering in the future.
+                </p>
+
+                <h3 style="margin-top: 2rem;">Key Focus Areas</h3>
+                <p>
+                    As I continue my studies, I'm particularly interested in: advanced propulsion concepts (ion drives, nuclear propulsion), life support system optimization for long-duration missions, trajectory optimization and orbital mechanics, and sustainable spacecraft design for reusability and minimal environmental impact.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-tag">Current Projects</div>
+                <h2 class="section-title">What I'm Building & Learning</h2>
+                <p class="section-description">
+                    These are my active research and coding projects as I develop my skills and understanding of space technology.
+                </p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-icon">🧮</div>
+                    <h3>Orbital Mechanics Calculator</h3>
+                    <p>
+                        Python program to calculate orbital parameters, delta-v requirements, and transfer windows between planets. Learning the math behind space travel through code.
+                    </p>
+                    <span class="project-status">In Progress</span>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">🚀</div>
+                    <h3>Rocket Equation Simulator</h3>
+                    <p>
+                        Interactive tool to visualize how the Tsiolkovsky rocket equation works, exploring the relationship between mass ratio, specific impulse, and delta-v.
+                    </p>
+                    <span class="project-status">Active</span>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">📊</div>
+                    <h3>Propulsion Systems Research</h3>
+                    <p>
+                        Comparative analysis of different propulsion technologies: chemical rockets, ion drives, nuclear thermal, and theoretical concepts like fusion drives.
+                    </p>
+                    <span class="project-status planning">Planning</span>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">🌍</div>
+                    <h3>Mars Mission Planner</h3>
+                    <p>
+                        Python-based tool to calculate optimal launch windows, transit times, and resource requirements for hypothetical Mars missions using current technology.
+                    </p>
+                    <span class="project-status planning">Planning</span>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">📚</div>
+                    <h3>Space Tech Database</h3>
+                    <p>
+                        Building a personal knowledge base documenting spacecraft specifications, mission histories, and technical innovations in the space industry.
+                    </p>
+                    <span class="project-status">Active</span>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">🔬</div>
+                    <h3>Physics Study Notes</h3>
+                    <p>
+                        Comprehensive notes on physics principles relevant to spaceflight: thermodynamics, fluid dynamics, materials science, and radiation physics.
+                    </p>
+                    <span class="project-status">Ongoing</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Section -->
+    <section id="learning" class="learning">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-tag">Learning Journey</div>
+                <h2 class="section-title">Skills I'm Developing</h2>
+                <p class="section-description">
+                    My self-directed education plan to build the foundation for a career in aerospace engineering.
+                </p>
+            </div>
+
+            <div class="learning-grid">
+                <div class="learning-card">
+                    <div class="learning-icon">🐍</div>
+                    <h3>Python Programming</h3>
+                    <p>
+                        Writing simulations, data analysis tools, and computational models to better understand space physics and engineering challenges.
+                    </p>
+                </div>
+
+                <div class="learning-card">
+                    <div class="learning-icon">📐</div>
+                    <h3>Mathematics</h3>
+                    <p>
+                        Studying calculus, linear algebra, and differential equations—the mathematical language of orbital mechanics and physics.
+                    </p>
+                </div>
+
+                <div class="learning-card">
+                    <div class="learning-icon">⚛️</div>
+                    <h3>Physics</h3>
+                    <p>
+                        Learning classical mechanics, thermodynamics, and electromagnetism through textbooks, online courses, and hands-on experiments.
+                    </p>
+                </div>
+
+                <div class="learning-card">
+                    <div class="learning-icon">🛰️</div>
+                    <h3>Aerospace Engineering</h3>
+                    <p>
+                        Reading aerospace textbooks, following industry news, and studying rocket design principles to understand real-world spacecraft.
+                    </p>
+                </div>
+
+                <div class="learning-card">
+                    <div class="learning-icon">💻</div>
+                    <h3>Data Science</h3>
+                    <p>
+                        Learning to analyze and visualize data using libraries like NumPy, Pandas, and Matplotlib for technical research.
+                    </p>
+                </div>
+
+                <div class="learning-card">
+                    <div class="learning-icon">📖</div>
+                    <h3>Technical Reading</h3>
+                    <p>
+                        Following NASA publications, ESA research papers, and aerospace industry reports to stay current with real developments.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="section-container">
+            <div class="contact-content">
+                <div class="section-header">
+                    <div class="section-tag">Get In Touch</div>
+                    <h2 class="section-title">Let's Connect</h2>
+                    <p class="section-description">
+                        I'm always excited to connect with fellow space enthusiasts, students, educators, or anyone interested in the future of space exploration. Feel free to reach out!
+                    </p>
+                </div>
+
+                <div class="contact-methods">
+                    <div class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <h4>Email</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.8rem; margin: 0;">
+                            <a href="mailto:astranyx.contact@gmail.com" style="color: var(--accent-blue); text-decoration: none;">astranyx.contact@gmail.com</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p style="font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.5rem;">
+                <strong>ASTRANYX</strong>
+            </p>
+            <p>
+                A student space research project by MC.D • Age 15 • Aspiring Aerospace Engineer
+            </p>
+            <p style="margin-top: 1.5rem;">
+                This is an educational project documenting my personal learning journey in space technology and aerospace engineering.
+            </p>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#vision">Vision</a>
+                <a href="#projects">Projects</a>
+                <a href="#learning">Learning</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <p style="margin-top: 2rem; font-size: 0.8rem;">
+                © 2025 MC.D - Astranyx Student Project<br>
+                All content and original code licensed under Creative Commons BY-NC-SA 4.0
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card, .learning-card, .contact-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
